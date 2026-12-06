@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="no" class="fade stille">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kristine Elvemo – Fotostallen</title>
+<link href="fonts/spacemono.css" rel="stylesheet">
+<link href="fotobok.css" rel="stylesheet">
+<script>/* Stille bilder overalt (klassen «stille»); bare karusellen på forsiden er animert.
+   ?bilder=stille eller ?bilder=animert overstyrer for siden man er på. */
+(function(){var q=location.search,h=document.documentElement;try{sessionStorage.removeItem("bilder")}catch(e){}if(/[?&]bilder=stille\b/.test(q))h.classList.add("stille");if(/[?&]bilder=animert\b/.test(q))h.classList.remove("stille")})();</script>
+<style>
+  /* ---------- Tjenestesiden: ett oppslag per tjeneste, som det gamle arbeid-oppslaget ---------- */
+  .s-hero{padding-top:clamp(64px,10vh,92px)}
+  .s-hero .fx{flex:1}
+  .s-hero .caprow{margin-top:26px}
+  .toc{margin-top:clamp(16px,3vh,28px);border-top:1px solid var(--svart);max-width:420px}
+  .toc a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:baseline;padding:clamp(5px,.9vh,8px) 0;border-bottom:1px solid #e3dcdd;font-size:12px}
+  .toc .n{color:var(--rod)}
+  .toc .arr{transition:transform .35s var(--ease)}
+  .toc a:hover .arr{transform:translateX(5px)}
+  .toc a:hover .t{color:var(--rod)}
+  .svc .kick{margin-bottom:clamp(8px,1.6vh,14px)}
+  .svc-p{max-width:46ch;margin-top:clamp(10px,1.8vh,16px)}
+  .svc-row{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:clamp(16px,3vh,30px)}
+  .svc-row figure,.gal-grid figure,.gal-big,.film-grid figure,.film-feature{display:flex;flex-direction:column;min-height:0}
+  .svc-row .ph,.gal-grid .ph,.gal-big .ph{flex:1}
+  .svc-row figcaption,.gal-grid figcaption,.gal-big figcaption,.film-grid figcaption,.film-feature figcaption{margin-top:8px}
+  .svc-cta{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;margin-top:clamp(12px,2.2vh,20px);font-size:11px}
+  .lnk{position:relative;padding:4px 0;background:linear-gradient(currentColor,currentColor) 0 88%/100% 1px no-repeat;transition:background-size .4s var(--ease)}
+  .lnk:hover{background-size:35% 1px}
+  .svc .facts{grid-template-columns:minmax(120px,32%) minmax(0,1fr);max-width:560px}
+  .svc .facts dd{color:var(--svart)}
+  .menu a[aria-current]{background-size:100% 1px}
+
+  /* Bildeoppslag: ett stort bilde til venstre, et rutenett til høyre */
+  .gal-big{flex:1}
+  .gal-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(12px,2vh,20px) clamp(10px,1.4vw,18px)}
+  .gal-grid .span{grid-column:1/-1}
+  .gal-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}  /* seks stående portretter */
+
+  /* Filmer: forsidebildet vises til man trykker, først da lastes YouTube (uten informasjonskapsler) */
+  .film-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1.5fr 1fr 1fr;gap:clamp(12px,2vh,20px) clamp(10px,1.4vw,18px)}
+  .film-grid .feat{grid-column:1/-1}
+  .film-grid.g4{grid-template-rows:1fr 1fr}
+  .film-feature{display:flex;flex-direction:column;flex:1;min-height:0;margin-top:clamp(14px,2.6vh,24px)}
+  .film-feature .ph{flex:1}
+  .film-grid .ph{flex:1}
+  /* SoMe-filmen: stående, spilles av uten lyd i løkke når den er i bildet */
+  .reel{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,1.6vw,22px);align-items:end;margin-top:clamp(14px,2.6vh,26px)}
+  .reel .ph{height:100%;aspect-ratio:var(--ar,9/16)}
+  /* Reel alene på en side: filmen så stor som siden tillater, teksten under */
+  .reel.solo{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;justify-items:center;margin-top:0}
+  .reel.solo .ph{max-width:100%}
+  /* Film som fyller en hel side (dronefilmen) */
+  .reel.reel-fill{position:absolute;inset:0;display:block;margin:0}
+  .reel.reel-fill .ph{position:absolute;inset:0;width:auto;height:auto;aspect-ratio:auto}
+  .reel.reel-fill .reel-btns{position:absolute;right:var(--pad);bottom:16px;z-index:3}
+  .reel.reel-fill .reel-btns button{background:rgba(255,253,252,.9)}
+  .reel-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .reel.reel-fill + .bleed-cap{max-width:calc(100% - 2 * var(--pad) - 172px)}
+  @media (max-width:900px){.reel.reel-fill + .bleed-cap{max-width:none;bottom:64px}}
+  .reel.solo .reel-side{flex-direction:row;align-items:center;gap:16px;justify-self:stretch;justify-content:space-between}
+  .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.2);transition:transform 2.2s var(--ease);transition-delay:var(--d,.1s)}
+  .in .ph video{transform:scale(1)}
+  .reel-side{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding-bottom:2px}
+  .sound,.vpause{position:relative;font:inherit;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--svart);background:none;border:1px solid var(--svart);border-radius:999px;padding:4px 12px;cursor:pointer;transition:background .3s,color .3s}
+  .sound:hover,.vpause:hover,.sound[aria-pressed=true]{background:var(--svart);color:#fff}
+  .vid{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#111;cursor:pointer;display:block;z-index:1}
+  .vid .play{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--rod);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);transition:transform .35s var(--ease)}
+  .vid:hover .play,.vid:focus-visible .play{transform:scale(1.1)}
+  .vid .play svg{margin-left:3px}
+  .ph iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+
+  /* Lave, brede vinduer: innholdsfortegnelsen med åtte linjer får plass over sidetallet */
+  @media (min-width:901px) and (max-height:760px){
+    .toc{margin-top:12px}
+    .toc a{padding:3px 0}
+    #s0 .lead{margin-top:10px}
+  }
+  @media (max-width:900px){
+    .s-hero{padding-top:12px}
+    .s-hero .fx{min-height:56svh}
+    .svc-row,.gal-grid,.film-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;flex:none;grid-auto-rows:auto}
+    .film-grid .ph{flex:none;aspect-ratio:16/9}
+    .film-feature{flex:none}
+    .film-feature .ph{flex:none;aspect-ratio:16/9}
+    .reel{grid-template-columns:minmax(0,1fr);flex:none}
+    .reel .ph{height:auto;width:min(100%,340px)}
+    .sound,.vpause{padding:8px 14px;font-size:12px}
+    .sound::after,.vpause::after{content:"";position:absolute;inset:-6px -4px}
+    .svc-row .ph,.gal-grid .ph{flex:none;height:46svh}
+    .gal-big .ph{flex:none;height:62svh}
+    .gal-grid.c3{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .gal-grid.c3 .ph{height:34svh}
+    .toc a{font-size:14px;padding:12px 0}
+    .lnk{padding:12px 0;font-size:13px;background-position:0 calc(100% - 9px)}
+    .svc .facts{grid-template-columns:minmax(0,1fr)}
+    .svc .facts dt{border-bottom:0;padding-bottom:0}
+    .svc .facts dt,.svc .facts dd{font-size:13px}
+    .vid .play{width:60px;height:60px;margin:-30px 0 0 -30px}
+  }
+  /* Fotografsidene */
+  .s-hero .ph.none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--rosa);color:var(--rod);font-weight:700;font-size:64px;clip-path:none}
+  .s-hero .ph.none small{font-size:12px;font-weight:400;color:var(--svart)}
+  .p-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:clamp(10px,2vh,16px);font-size:11px;color:var(--gra)}
+  .p-nav a{color:var(--svart)}
+  .film-side{display:flex;flex-direction:column;justify-content:center}
+  .film-side .film-feature{flex:none}
+  .film-side .film-feature .ph{aspect-ratio:16/9;flex:none}
+  @media (max-width:900px){.s-hero .ph.none{min-height:56svh}}
+</style>
+</head>
+<body>
+<!-- Topptekst: fast meny som dukker opp når man har rullet forbi første oppslag -->
+<a class="skip" href="#innhold">Hopp til innholdet</a>
+<header class="topbar">
+  <a class="tb-home" href="./" aria-label="Til forsiden"><img src="img/fs_logo_red_rgb.png" alt=""><span>fotostallen</span></a>
+  <nav class="tb-nav" aria-label="Meny"><a href="tjenester.html">Tjenester</a><a href="fotografer.html" aria-current="page">Fotografene</a><a href="https://kvitberg.github.io/somethings-on-the-wall/">Kjøp bilder</a><a href="https://kvitberg.github.io/omradebilder/">Områdebilder</a><a data-go="kontakt">Kontakt</a><a class="tb-more" data-go="kontakt">Meny</a><a class="pill" href="https://kvitberg.github.io/fotostallen-booking/">Book fotograf</a></nav>
+  <script>(()=>{const t=document.currentScript.parentElement,f=()=>{const v=scrollY>innerHeight*.6;t.classList.toggle('vis',v);t.inert=!v};addEventListener('scroll',f,{passive:true});f()})()</script>
+</header>
+<!-- /Topptekst -->
+
+<main>
+<!-- Åpning: hvem er Kristine Elvemo -->
+<section class="spread" id="s0">
+ <div class="sheet">
+  <nav class="menu"><a href="tjenester.html">Tjenester</a><a href="fotografer.html" aria-current="page">Fotografene</a><a href="https://kvitberg.github.io/somethings-on-the-wall/">Kjøp bilder</a><a href="https://kvitberg.github.io/omradebilder/">Områdebilder</a><a data-go="kontakt">Kontakt</a><a class="more" data-go="kontakt">Meny</a><a class="pill" href="https://kvitberg.github.io/fotostallen-booking/">Book fotograf</a></nav>
+  <div class="page l">
+    <a href="./" aria-label="Til forsiden"><img class="mark" src="img/fs_logo_red_rgb.png" alt="Fotostallen"></a>
+    <a class="run sc" href="fotografer.html" style="left:calc(var(--pad) + 48px);top:28px">fotostallen · fotografene</a>
+    <div class="push">
+      <div class="kick sc">Fotograf 02 av 08</div>
+      <h1 id="innhold" tabindex="-1" data-split>Kristine <em>Elvemo</em>.</h1>
+      <p class="lead" data-lines style="max-width:44ch">Kristine jobber med interiørarkitekter og meglere, og liker best rom med mye dagslys. Hun tar både bilder og film, også med drone, og har fotografert alt fra leiligheter i Oslo til Rabothytta på fjellet.</p>
+      <dl class="facts" style="max-width:520px">
+        <dt class="sc">Fag</dt><dd class="sc">Interiør · bolig · arkitektur · film · drone</dd>
+        <dt class="sc">Kunder</dt><dd class="sc">Interiørarkitekter og meglere</dd>
+        <dt class="sc">Instagram</dt><dd class="sc"><a class="ig-link" href="https://www.instagram.com/elvemomedia/" target="_blank" rel="noopener">@elvemomedia</a></dd>
+      </dl>
+      <div class="svc-cta"><a class="pill" href="https://kvitberg.github.io/fotostallen-booking/">Book fotograf</a><a class="lnk" data-go="kontakt">Send Kristine en melding</a></div>
+      <nav class="p-nav" aria-label="Andre fotografer"><a class="lnk" href="fotografer.html">Alle fotografene</a><a class="lnk" href="fotograf-scott.html">← Scott</a><a class="lnk" href="fotograf-glenn.html">Glenn →</a></nav>
+    </div>
+    <div class="pn">1</div>
+  </div>
+  <div class="page r s-hero">
+    <div class="ph focus" style="--d:.35s"><img src="img/Kristine_Kevin_Fauske.jpg" alt="Kristine Elvemo" style="object-position:50% 30%"></div>
+    <div class="caprow"><div class="cap sc"><b><span class="n">01.</span> Portrett</b>Kristine Elvemo<br>Foto: Kevin Fauske</div></div>
+    <div class="pn">2</div>
+  </div>
+ </div>
+</section>
+
+<section class="spread" id="utvalgt">
+ <div class="sheet">
+  <div class="page l bleed">
+    <div class="ph fill" style="--d:.05s"><img src="img/kristine-oscars-9663-hdr.jpg" alt="Rosa stue med brun sofa og kunst på veggene"></div>
+    <div class="cap sc bleed-cap">Oscars gate 3B · Foto: Kristine Elvemo</div>
+  </div>
+  <div class="page r svc">
+    <div class="run sc">kristine elvemo</div>
+    <div class="kick sc">Utvalgte arbeider</div>
+    <h2 class="h3" data-split>Rom med <em>dagslys</em>.</h2>
+    <p class="svc-p" data-lines>Et utvalg fra boliger, interiør og arkitektur, og fra turer med kamera og drone.</p>
+    <div class="svc-row" style="--n:2">
+      <figure><div class="ph" style="--d:0.35s"><img src="img/kristine-oscars-9790.jpg" alt="Rosa spisestue med rundt bord og rød dør"></div><figcaption class="cap sc"><b><span class="n">02.</span> Bolig</b>Spisestue, Oscars gate<br>Foto: Kristine Elvemo</figcaption></figure>
+      <figure><div class="ph" style="--d:0.47s"><img src="img/kristine-kjolberg-7088.jpg" alt="Lys stue med blå sofa og planter"></div><figcaption class="cap sc"><b><span class="n">03.</span> Bolig</b>Stua i Kjølberggata<br>Foto: Kristine Elvemo</figcaption></figure>
+    </div>
+    <div class="pn">4</div>
+  </div>
+ </div>
+</section>
+
+<section class="spread" id="galleri-1">
+ <div class="sheet">
+  <div class="page l">
+    <div class="run sc">kristine elvemo · oscars gate 3b</div>
+    <figure class="gal-big"><div class="ph" style="--d:.1s"><img src="img/kristine-oscars-9826.jpg" alt="Gul gang med utsikt inn til spisestua"></div><figcaption class="cap sc"><b><span class="n">04.</span> Bolig</b>Oscars gate 3B, gangen<br>Foto: Kristine Elvemo</figcaption></figure>
+    <div class="pn">5</div>
+  </div>
+  <div class="page r">
+    <div class="run sc">kristine elvemo · oscars gate 3b</div>
+    <div class="gal-grid c3">
+      <figure><div class="ph" style="--d:0.3s"><img src="img/kristine-oscars-9755.jpg" alt="Rosa stue med sofa"></div><figcaption class="cap sc"><b><span class="n">05.</span> Bolig</b>Stua<br>Foto: Kristine Elvemo</figcaption></figure>
+      <figure><div class="ph" style="--d:0.38s"><img src="img/kristine-oscars-9763.jpg" alt="Spisebord med blomster i rosa rom"></div><figcaption class="cap sc"><b><span class="n">06.</span> Bolig</b>Spisebordet<br>Foto: Kristine Elvemo</figcaption></figure>
+      <figure><div class="ph" style="--d:0.45999999999999996s"><img src="img/kristine-oscars-9773.jpg" alt="Kjøkken med sorte fronter og rosa vegg"></div><figcaption class="cap sc"><b><span class="n">07.</span> Bolig</b>Kjøkkenet<br>Foto: Kristine Elvemo</figcaption></figure>
+      <figure><div class="ph" style="--d:0.54s"><img src="img/kristine-oscars-9890.jpg" alt="Soverom med grønne vegger"></div><figcaption class="cap sc"><b><span class="n">08.</span> Bolig</b>Soverommet<br>Foto: Kristine Elvemo</figcaption></figure>
+      <figure><div class="ph" style="--d:0.62s"><img src="img/kristine-oscars-9743.jpg" alt="Vinduskrok med rød dør og kunst"></div><figcaption class="cap sc"><b><span class="n">09.</span> Bolig</b>Vinduskroken<br>Foto: Kristine Elvemo</figcaption></figure>
+      <figure><div class="ph" style="--d:0.7s"><img src="img/kristine-oscars-9611.jpg" alt="Blomster på et bord"></div><figcaption class="cap sc"><b><span class="n">10.</span> Detalj</b>Blomster på bordet<br>Foto: Kristine Elvemo</figcaption></figure>
+    </div>
+    <div class="pn">6</div>
+  </div>
+ </div>
+</section>
+
+<section class="spread" id="galleri-2">
+ <div class="sheet">
+  <div class="page l">
+    <div class="run sc">kristine elvemo · rabothytta</div>
+    <figure class="gal-big"><div class="ph" style="--d:.1s"><img src="img/kristine-rabot-dji_0848.jpg" alt="Rabothytta på fjellet sett fra drone i solnedgang"></div><figcaption class="cap sc"><b><span class="n">11.</span> Arkitektur</b>Rabothytta fra lufta<br>Foto: Kristine Elvemo</figcaption></figure>
+    <div class="pn">7</div>
+  </div>
+  <div class="page r">
+    <div class="run sc">kristine elvemo · rabothytta</div>
+    <div class="gal-grid">
+      <figure class="span"><div class="ph" style="--d:0.3s"><img src="img/kristine-rabot-8z8a0364.jpg" alt="Rabothytta på fjellet i kveldssol"></div><figcaption class="cap sc"><b><span class="n">12.</span> Arkitektur</b>Rabothytta i kveldssol<br>Foto: Kristine Elvemo</figcaption></figure>
+      <figure><div class="ph" style="--d:0.38s"><img src="img/kristine-rabot-8z8a0445-hdr.jpg" alt="Inne i Rabothytta, med trapp og røde stoler ved vinduet"></div><figcaption class="cap sc"><b><span class="n">13.</span> Interiør</b>Inne i hytta<br>Foto: Kristine Elvemo</figcaption></figure>
+      <figure><div class="ph" style="--d:0.45999999999999996s"><img src="img/kristine-rabot-8z8a0418.jpg" alt="Fasade med vinduer mot fjellet"></div><figcaption class="cap sc"><b><span class="n">14.</span> Arkitektur</b>Fasaden<br>Foto: Kristine Elvemo</figcaption></figure>
+    </div>
+    <div class="pn">8</div>
+  </div>
+ </div>
+</section>
+
+<section class="spread" id="galleri-3">
+ <div class="sheet">
+  <div class="page l">
+    <div class="run sc">kristine elvemo · landskap og drone</div>
+    <figure class="gal-big"><div class="ph" style="--d:.1s"><img src="img/kristine-dji-0556.jpg" alt="Grønne rismarker i terrasser sett fra drone"></div><figcaption class="cap sc"><b><span class="n">15.</span> Drone</b>Rismarker fra lufta<br>Foto: Kristine Elvemo</figcaption></figure>
+    <div class="pn">9</div>
+  </div>
+  <div class="page r">
+    <div class="run sc">kristine elvemo · landskap og drone</div>
+    <div class="gal-grid">
+      <figure><div class="ph" style="--d:0.3s"><img src="img/kristine-helgelandskysten.jpg" alt="Øyer og blått hav langs Helgelandskysten sett fra drone"></div><figcaption class="cap sc"><b><span class="n">16.</span> Drone</b>Helgelandskysten<br>Foto: Kristine Elvemo</figcaption></figure>
+      <figure><div class="ph" style="--d:0.38s"><img src="img/kristine-take-skog.jpg" alt="Tåke over skog og fjell i morgenlys"></div><figcaption class="cap sc"><b><span class="n">17.</span> Landskap</b>Tåke over skogen<br>Foto: Kristine Elvemo</figcaption></figure>
+      <figure><div class="ph" style="--d:0.45999999999999996s"><img src="img/kristine-hytte-sno.jpg" alt="Hytte i snødekt landskap"></div><figcaption class="cap sc"><b><span class="n">18.</span> Landskap</b>Hytte i snø<br>Foto: Kristine Elvemo</figcaption></figure>
+      <figure><div class="ph" style="--d:0.54s"><img src="img/kristine-iris.jpg" alt="Hund som løper i snøen" style="object-position:50% 35%"></div><figcaption class="cap sc"><b><span class="n">19.</span> Firbent</b>Iris i snøen<br>Foto: Kristine Elvemo</figcaption></figure>
+    </div>
+    <div class="pn">10</div>
+  </div>
+ </div>
+</section>
+
+<!-- Bunntekst (samme som på forsiden) -->
+<section class="spread" id="kontakt">
+ <footer class="sheet footer">
+  <div class="f-top">
+    <div class="f-cols">
+      <div><h2 class="sc f-h">Fotostallen</h2><a href="tjenester.html">Tjenester</a><a href="fotografer.html">Fotografene</a><a href="https://kvitberg.github.io/somethings-on-the-wall/">Kjøp bilder</a></div>
+      <div><h2 class="sc f-h">Bestill</h2><a href="https://kvitberg.github.io/fotostallen-booking/">Book fotograf</a><a href="https://kvitberg.github.io/omradebilder/">Områdebilder</a><a href="https://fotostallen.no/forberedelser">Forberedelser til foto</a></div>
+      <div><h2 class="sc f-h">Følg oss</h2><a href="https://www.instagram.com/fotostallen/" target="_blank" rel="noopener">Instagram @fotostallen</a><a href="https://youtube.com/channel/UCEjgnii2mcuY_K7Lr6Wvkpg">YouTube</a></div>
+      <div><h2 class="sc f-h">Kontakt</h2><a href="mailto:kontakt@fotostallen.no">kontakt@<wbr>fotostallen.no</a><span>Oslo</span></div>
+    </div>
+    <form class="contact" novalidate>
+      <h2 class="sc f-h">Send oss en melding</h2>
+      <label><span>Navn *</span><input name="navn" autocomplete="name" required aria-describedby="feil-navn"></label>
+      <span class="err" id="feil-navn"></span>
+      <label><span>E-post *</span><input name="epost" type="email" autocomplete="email" required aria-describedby="feil-epost"></label>
+      <span class="err" id="feil-epost"></span>
+      <label><span>Melding *</span><textarea name="melding" rows="2" required placeholder="Hva trenger du bilder av?" aria-describedby="feil-melding"></textarea></label>
+      <span class="err" id="feil-melding"></span>
+      <div class="send-row"><button class="pill" type="submit">Send →</button><span class="form-note">* må fylles ut</span><span class="form-status" role="status" aria-live="polite"></span></div>
+    </form>
+    <div class="f-legal"><small>© 2026 Fotostallen AS</small><small><a href="https://kvitberg.github.io/fotostallen-booking/">Book fotograf</a><a data-go="s0">Til toppen ↑</a></small></div>
+  </div>
+  <div class="f-band">
+    <h2 class="f-tag" aria-label="Skal vi ta bilder av leiligheten din, hytta, kontoret, sjefen eller katten?">
+      <span class="f-lead" data-split aria-hidden="true">Skal vi ta bilder av</span>
+      <span class="slot" aria-hidden="true"><span class="slot-reel"><span>leiligheten din?</span><span>hytta?</span><span>kontoret?</span><span>sjefen?</span><span>katten?</span></span></span>
+      <span class="f-aside" aria-hidden="true">(Den må sitte stille.)</span>
+    </h2>
+    <img class="f-word" src="img/fs_wordmark_red.png" alt="Fotostallen">
+    <button class="slot-pause" type="button">Pause</button>
+  </div>
+ </footer>
+</section>
+
+</main>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = matchMedia('(min-width: 901px)');
+  const spreads = [...document.querySelectorAll('.spread')];
+  const sheets = spreads.map(s => s.querySelector('.sheet'));
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  // Snap-punkter: ett per oppslag (egne, fordi sticky + snap er ustabilt)
+  const sections = [...document.querySelectorAll('main > section')];
+  const markers = sections.map(() => { const m = document.createElement('div'); m.className = 'snap'; document.body.appendChild(m); return m; });
+  const topOf = i => sections.slice(0, i).reduce((sum, s) => sum + s.offsetHeight, 0); // uavhengig av sticky
+  const layout = () => sections.forEach((s, i) => { markers[i].style.top = topOf(i) + 'px'; markers[i].style.height = s.offsetHeight + 'px'; });
+  const indexOf = id => sections.findIndex(s => s.id === id);
+
+  // Ord i masker. Overskrifter: forsinkelse per ord. Avsnitt: per linje.
+  function splitWords(el) {
+    const words = [];
+    const walk = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach((part, k) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            // Punktum o.l. rett etter et ord (f.eks. etter <em>) festes til ordet
+            if (k === 0 && /^[.,:;!?…]+$/.test(part) && words.length) {
+              const cs = getComputedStyle(n.parentNode), s = document.createElement('span');
+              s.textContent = part;
+              s.style.cssText = `font-style:${cs.fontStyle};font-weight:${cs.fontWeight};color:${cs.color}`;
+              words[words.length - 1].firstChild.appendChild(s);
+              return;
+            }
+            const w = document.createElement('span'); w.className = 'w';
+            const s = document.createElement('span'); s.textContent = part;
+            w.appendChild(s); frag.appendChild(w); words.push(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+      });
+    };
+    walk(el);
+    return words;
+  }
+  document.querySelectorAll('[data-split]').forEach(el => {
+    const base = parseFloat(el.dataset.base || '.2');
+    splitWords(el).forEach((w, i) => w.style.setProperty('--d', (base + i * .075) + 's'));
+  });
+  const lineEls = [...document.querySelectorAll('[data-lines]')].map(el => ({ el, words: splitWords(el) }));
+  function setLineDelays() {
+    lineEls.forEach(({ el, words }) => {
+      const base = parseFloat(el.dataset.base || '.55');
+      const tops = [];
+      words.forEach(w => { const t = w.offsetTop; if (!tops.includes(t)) tops.push(t); });
+      words.forEach(w => w.style.setProperty('--d', (base + tops.indexOf(w.offsetTop) * .09) + 's'));
+    });
+  }
+  document.querySelectorAll('.menu a').forEach((a, i) => a.style.setProperty('--i', i));
+
+  // Søkerhjørner rundt hovedbildet
+  document.querySelectorAll('.ph.focus').forEach(ph => {
+    const fx = document.createElement('div'); fx.className = 'fx';
+    ph.before(fx); fx.appendChild(ph);
+    const f = document.createElement('div'); f.className = 'fwrap';
+    f.innerHTML = '<i class="fc tl"></i><i class="fc tr"></i><i class="fc bl"></i><i class="fc br"></i>';
+    fx.appendChild(f);
+  });
+
+  // Filmer: YouTube (uten informasjonskapsler) lastes først når man trykker
+  document.querySelectorAll('.vid').forEach(b => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+    f.title = b.getAttribute('aria-label').replace('Spill av: ', '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    b.replaceWith(f);
+    reels.forEach(v => v.pause());
+  }));
+
+  // Reels: lastes og spilles av (uten lyd, i løkke) bare mens de er i bildet. Bare én har lyd om gangen.
+  const reels = [...document.querySelectorAll('.reel-v')];
+  // Filmene lastes i bakgrunnen mens siden lastes, så de starter med en gang man kommer til dem.
+  // Starter når siden er ferdig lastet, eller senest etter 2,5 s, så første oppslag ikke må konkurrere.
+  // Ikke ved datasparing på telefonen; da lastes filmen først når den er i bildet.
+  const preloadReels = () => {
+    if (preloadReels.done) return; preloadReels.done = true;
+    if (navigator.connection && navigator.connection.saveData) return;
+    reels.forEach(v => { if (v.preload !== 'auto') { v.preload = 'auto'; if (v.readyState === 0 && v.paused) v.load(); } });
+  };
+  addEventListener('load', preloadReels, { once: true });
+  setTimeout(preloadReels, 2500);
+  const setSound = (v, on) => { v.muted = !on; const b = v.closest('.reel').querySelector('.sound'); if (!b) return; b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Lyd av' : 'Lyd på'; };   // filmer uten lydspor har ingen lydknapp
+  const setPause = v => { v.closest('.reel').querySelector('.vpause').textContent = v._stopp ? 'Spill av' : 'Pause'; };
+  reels.forEach(v => {
+    const pb = v.closest('.reel').querySelector('.vpause');
+    if (reduce) pb.hidden = true;   // da har filmen vanlige kontroller og starter ikke av seg selv
+    pb.addEventListener('click', () => { v._stopp = !v._stopp; if (v._stopp) v.pause(); else v.play().catch(() => {}); setPause(v); });
+    if (reduce) v.controls = true;
+    // Spill bare når filmen er i bildet OG oppslaget ikke er dekket av et annet ark (frame() holder dette oppdatert)
+    else new IntersectionObserver(es => es.forEach(e => { v._inView = e.intersectionRatio >= .5; if (v._inView && !v._stopp && v.closest('.spread').style.visibility !== 'hidden') v.play().catch(() => {}); else { v.pause(); setSound(v, false); } }), { threshold: [0, .5] }).observe(v);
+    v.closest('.reel').querySelector('.sound')?.addEventListener('click', () => {
+      const on = v.muted;
+      reels.forEach(o => { if (o !== v) setSound(o, false); });
+      setSound(v, on);
+      if (v.paused) { v._stopp = false; v.play().catch(() => {}); setPause(v); }
+    });
+  });
+
+  // Dekoding av små tekster
+  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ0123456789/—·+#';
+  const textNodes = el => { const out = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); while (tw.nextNode()) out.push(tw.currentNode); return out; };
+  document.querySelectorAll('.sc').forEach(el => { el._nodes = textNodes(el).map(n => ({ n, txt: n.textContent })); });
+  // Små tekster: rolig fade-in (klassen «fade» på <html>, standard) eller skrivemaskin.
+  // Skrivemaskinen kan vises med ?tekst=skriv i adressen.
+  if (/[?&]tekst=fade\b/.test(location.search)) document.documentElement.classList.add('fade');
+  if (/[?&]tekst=skriv\b/.test(location.search)) document.documentElement.classList.remove('fade');
+  const FADE = document.documentElement.classList.contains('fade');
+  function scramble(el, delay) {
+    if (FADE) {   // fade-in: start fra usynlig uten overgang, så glir teksten inn
+      clearTimeout(el._t); el.style.transition = 'none'; el.classList.remove('go'); void el.offsetWidth;
+      el.style.transition = ''; el.style.transitionDelay = delay + 'ms'; el.classList.add('go'); return;
+    }
+    clearTimeout(el._t); cancelAnimationFrame(el._raf);
+    el._t = setTimeout(() => {
+      el.classList.add('go');
+      const t0 = performance.now();
+      let offset = 0;
+      const items = el._nodes.map(o => { const it = { ...o, start: offset }; offset += o.txt.length; return it; });
+      const tick = now => {
+        const t = now - t0; let done = true;
+        items.forEach(({ n, txt, start }) => {
+          let s = '';
+          for (let i = 0; i < txt.length; i++) {
+            const c = txt[i], at = 120 + (start + i) * 16;
+            if (c === ' ' || c === ' ' || t >= at) s += c;
+            else { done = false; s += t > at - 260 ? GLYPHS[(Math.random() * GLYPHS.length) | 0] : ' '; }
+          }
+          n.textContent = s;
+        });
+        if (!done) el._raf = requestAnimationFrame(tick);
+      };
+      el._raf = requestAnimationFrame(tick);
+    }, delay);
+  }
+  function unscramble(el) { clearTimeout(el._t); cancelAnimationFrame(el._raf); el.classList.remove('go'); el._nodes.forEach(o => o.n.textContent = o.txt); }
+
+  // Når et oppslag blir synlig: spill av alt
+  function enter(s) {
+    if (s.classList.contains('in')) return;
+    s.classList.remove('out'); void s.offsetWidth; s.classList.add('in');
+    [...s.querySelectorAll('.sc')].forEach((el, i) => scramble(el, FADE ? 120 + Math.min(i, 14) * 30 : 250 + i * 70));   // fade-in: tettere, så alt er fremme raskt
+  }
+  function leave(s) {
+    if (!s.classList.contains('in')) return;
+    s.classList.remove('in'); s.classList.add('out');
+    s.querySelectorAll('.sc').forEach(unscramble);
+  }
+
+  // Bunnteksten: blits og fokus på FOTOSTALLEN, så går ordene i løkke (som på forsiden)
+  const band = document.querySelector('.f-band');
+  const reel = band.querySelector('.slot-reel'), slot = band.querySelector('.slot'), aside = band.querySelector('.f-aside');
+  const pauseBtn = band.querySelector('.slot-pause');
+  const N_WORDS = reel.children.length;
+  reel.appendChild(reel.children[0].cloneNode(true));
+  const reelWords = [...reel.children];
+  const HOLD = 1000, HOLD_LAST = 2000, MOVE = 450;
+  let slotIdx = 0, slotTimer = null, hovered = false, held = false;
+  function showWord(i, instant) {
+    const w = reelWords[i];
+    if (instant) { reel.style.transition = 'none'; slot.style.transition = 'none'; }
+    reel.style.transform = `translateY(${-w.offsetTop}px)`;
+    slot.style.width = w.offsetWidth + 'px';
+    if (instant) { void reel.offsetWidth; reel.style.transition = ''; slot.style.transition = ''; }
+    aside.classList.toggle('show', i === N_WORDS - 1);
+  }
+  function schedule(first) {
+    clearTimeout(slotTimer);
+    if (hovered || held || !band.classList.contains('play')) return;
+    slotTimer = setTimeout(step, first ? 1500 : (slotIdx === N_WORDS - 1 ? HOLD_LAST : HOLD));
+  }
+  function step() {
+    slotIdx++;
+    showWord(slotIdx);
+    if (slotIdx === reelWords.length - 1) setTimeout(() => { slotIdx = 0; showWord(0, true); }, MOVE + 50);
+    schedule();
+  }
+  function playBand() {
+    band.classList.remove('play'); void band.offsetWidth; band.classList.add('play');
+    slotIdx = 0; showWord(0, true);
+    if (reduce) { showWord(N_WORDS - 1, true); return; }
+    schedule(true);
+  }
+  function resetBand() { clearTimeout(slotTimer); band.classList.remove('play'); slotIdx = 0; showWord(0, true); }
+  band.addEventListener('focusin', () => { hovered = true; clearTimeout(slotTimer); });
+  band.addEventListener('focusout', e => { if (!band.contains(e.relatedTarget)) { hovered = false; schedule(); } });
+  pauseBtn.addEventListener('click', () => {
+    held = !held;
+    pauseBtn.classList.toggle('paused', held);
+    pauseBtn.textContent = held ? 'Spill av' : 'Pause';
+    held ? clearTimeout(slotTimer) : schedule();
+  });
+  if (reduce) pauseBtn.hidden = true;
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.intersectionRatio >= .5 && !band.classList.contains('play')) playBand();
+    else if (!e.isIntersecting) resetBand();
+  }), { threshold: [0, .5] }).observe(band);
+
+  // Kontaktskjema: sjekker feltene og åpner e-post til kontakt@fotostallen.no ferdig utfylt
+  const form = document.querySelector('.contact');
+  const MSG = { navn: 'Skriv navnet ditt.', epost: 'Skriv e-postadressen din.', melding: 'Skriv en kort melding.' };
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let first = null;
+    form.querySelectorAll('[required]').forEach(el => {
+      const v = el.value.trim();
+      let msg = '';
+      if (!v) msg = MSG[el.name];
+      else if (el.type === 'email' && !el.checkValidity()) msg = 'E-postadressen ser ikke riktig ut. Sjekk at den har @ og et domene, f.eks. navn@firma.no.';
+      el.setAttribute('aria-invalid', !!msg);
+      document.getElementById('feil-' + el.name).textContent = msg;
+      if (msg && !first) first = el;
+    });
+    const status = form.querySelector('.form-status');
+    if (first) { status.textContent = 'Sjekk feltet som er merket.'; first.focus(); return; }
+    const f = new FormData(form);
+    const body = `${f.get('melding')}\n\n${f.get('navn')}\n${f.get('epost')}`;
+    location.href = `mailto:kontakt@fotostallen.no?subject=${encodeURIComponent('Henvendelse fra nettsiden')}&body=${encodeURIComponent(body)}`;
+    status.textContent = 'E-postprogrammet ditt åpnes med meldingen ferdig utfylt. Skjer ingenting, send til kontakt@fotostallen.no.';
+  });
+  form.querySelectorAll('[required]').forEach(el => el.addEventListener('input', () => { el.removeAttribute('aria-invalid'); document.getElementById('feil-' + el.name).textContent = ''; }));
+
+  // Rulling: oppslagene legger seg oppå hverandre (bred visning) og spilles av når de kommer til syne
+  let ticking = false, ready = false;
+  function frame() {
+    ticking = false;
+    const vh = innerHeight, stack = wide.matches && !reduce;
+    spreads.forEach((s, i) => {
+      const r = s.getBoundingClientRect();
+      const next = spreads[i + 1];
+      const cover = stack && next ? clamp(1 - next.getBoundingClientRect().top / vh, 0, 1) : 0;
+      const rise = clamp((vh - r.top) / vh, 0, 1);
+      s.style.visibility = wide.matches && next && next.getBoundingClientRect().top <= .5 ? 'hidden' : '';
+      s.querySelectorAll('.reel-v').forEach(v => { if (s.style.visibility === 'hidden') { if (!v.paused) v.pause(); } else if (v._inView && v.paused && !reduce && !v._stopp) v.play().catch(() => {}); });
+      sheets[i].style.transform = cover > 0 ? `scale(${1 - cover * .075}) translateY(${-cover * 1.5}%)` : '';
+      sheets[i].style.setProperty('--cover', cover.toFixed(3));
+      sheets[i].style.setProperty('--rise', (stack && i > 0 && rise > 0 && rise < 1 ? Math.sin(rise * Math.PI) : 0).toFixed(3));
+      if (!ready) return;
+      if (rise > .06) enter(s);
+      else if (r.top >= vh - 1) leave(s);
+    });
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', () => { layout(); setLineDelays(); frame(); });
+
+  // Lenker til oppslag på denne siden (data-go="bolig" osv.)
+  document.querySelectorAll('a[data-go]:not([href])').forEach(el => { el.href = '#' + el.dataset.go; });
+  document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', e => {
+    const i = indexOf(el.dataset.go); if (i < 0) return;
+    e.preventDefault(); scrollTo({ top: topOf(i), behavior: 'smooth' });
+  }));
+
+  // Start: vent på skrift, mål linjer, vis første oppslag (ingen logo-intro på undersider)
+  sheets[0].style.transition = 'none';
+  document.fonts.ready.then(() => {
+    layout(); setLineDelays(); showWord(0, true);
+    if (reduce) spreads.forEach(s => s.classList.add('in'));
+    ready = true; frame();
+    const h = indexOf(location.hash.slice(1));
+    if (h > 0) setTimeout(() => scrollTo({ top: topOf(h) }), 100);
+  });
+})();
+</script>
+</body>
+</html>
